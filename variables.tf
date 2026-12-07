@@ -1,16 +1,16 @@
 variable "cloudflare_api_token" {
-  description = "API Token de Cloudflare con permisos de Workers, Pages y D1"
+  description = "Cloudflare API token with Workers, Pages and D1 permissions"
   type        = string
   sensitive   = true
 }
 
 variable "account_id" {
-  description = "Account ID de Cloudflare"
+  description = "Cloudflare account ID"
   type        = string
 }
 
 variable "project_name" {
-  description = "Nombre base del proyecto"
+  description = "Base name for the project resources"
   type        = string
   default     = "biblioteca"
 }
