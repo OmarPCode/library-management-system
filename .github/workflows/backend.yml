@@ -15,7 +15,7 @@ on:
 
 jobs:
   build-and-test:
-    name: Build, Test y Docker Push
+    name: Build, Test and Docker Push
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,15 +26,15 @@ jobs:
           cache: 'npm'
           cache-dependency-path: backend/package-lock.json
 
-      - name: Instalar dependencias
+      - name: Install dependencies
         working-directory: backend
         run: npm ci
 
-      - name: Ejecutar pruebas con cobertura
+      - name: Run tests with coverage
         working-directory: backend
         run: npm run test:ci
 
-      - name: Subir resultados de pruebas
+      - name: Upload test results
         uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,13 +43,13 @@ jobs:
             backend/junit.xml
             backend/coverage/
 
-      - name: Login a Docker Hub
+      - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Build y Push imagen a Docker Hub
+      - name: Build and push image to Docker Hub
         uses: docker/build-push-action@v5
         with:
           context: backend
@@ -59,7 +59,7 @@ jobs:
             ${{ secrets.DOCKER_USERNAME }}/biblioteca-backend:latest
 
   deploy-dev:
-    name: Deploy a Dev
+    name: Deploy to Dev
     needs: build-and-test
     if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -71,7 +71,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Instalar dependencias
+      - name: Install dependencies
         working-directory: backend
         run: npm ci
 
@@ -82,7 +82,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
   deploy-prod:
-    name: Deploy a Producción
+    name: Deploy to Production
     needs: build-and-test
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -94,7 +94,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Instalar dependencias
+      - name: Install dependencies
         working-directory: backend
         run: npm ci
 
