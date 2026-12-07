@@ -24,15 +24,14 @@ graph LR
     BE --> Sentry["Sentry APM"]
 ```
 
-The repository is a monorepo with two applications:
+The repository is a monorepo that contains the whole project:
 
 | Folder | Description |
 |---|---|
 | `backend/` | REST API built with [Hono](https://hono.dev/) running on Cloudflare Workers, with a Cloudflare D1 (SQLite) database |
 | `frontend/` | Single-page app built with React 18, Vite and React Router |
+| `infra/` | Terraform code that creates the D1 databases and Pages projects for dev and prod ([details](infra/README.md)) |
 | `.github/workflows/` | CI/CD pipelines for the backend and the frontend |
-
-The cloud resources (D1 databases and Pages projects for dev and prod) are defined with Terraform in the companion repository [`library-management-infra`](https://github.com/OmarPCode/library-management-infra).
 
 ## Tech stack
 
