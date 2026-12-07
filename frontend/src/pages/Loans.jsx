@@ -46,42 +46,42 @@ export default function Loans() {
     }
   }
 
-  if (loading) return <p>Cargando...</p>
+  if (loading) return <p>Loading...</p>
 
   return (
     <div>
-      <h1>Préstamos</h1>
+      <h1>Loans</h1>
 
       <form onSubmit={handleSubmit} style={{ margin: '1rem 0', display: 'flex', gap: '1rem', alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <div>
-          <label>Usuario</label><br />
+          <label>User</label><br />
           <select value={form.userId} onChange={e => setForm({ ...form, userId: e.target.value })} required>
-            <option value="">-- Seleccionar usuario --</option>
+            <option value="">-- Select a user --</option>
             {users.map(u => (
               <option key={u.id} value={u.id}>{u.name}</option>
             ))}
           </select>
         </div>
         <div>
-          <label>Libro disponible</label><br />
+          <label>Available book</label><br />
           <select value={form.bookId} onChange={e => setForm({ ...form, bookId: e.target.value })} required>
-            <option value="">-- Seleccionar libro --</option>
+            <option value="">-- Select a book --</option>
             {availableBooks.map(b => (
               <option key={b.id} value={b.id}>{b.title} — {b.author}</option>
             ))}
           </select>
         </div>
-        <button type="submit">Registrar Préstamo</button>
+        <button type="submit">Create loan</button>
       </form>
 
       <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1rem' }}>
         <thead>
           <tr style={{ background: '#f0f0f0' }}>
-            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Usuario</th>
-            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Libro</th>
-            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Fecha</th>
-            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Estado</th>
-            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Acciones</th>
+            <th style={{ padding: '0.5rem', textAlign: 'left' }}>User</th>
+            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Book</th>
+            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Date</th>
+            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Status</th>
+            <th style={{ padding: '0.5rem', textAlign: 'left' }}>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -89,11 +89,11 @@ export default function Loans() {
             <tr key={loan.id} style={{ borderBottom: '1px solid #eee' }}>
               <td style={{ padding: '0.5rem' }}>{loan.user_name}</td>
               <td style={{ padding: '0.5rem' }}>{loan.book_title}</td>
-              <td style={{ padding: '0.5rem' }}>{new Date(loan.loan_date).toLocaleDateString('es-MX')}</td>
-              <td style={{ padding: '0.5rem' }}>{loan.status === 'active' ? 'Activo' : 'Devuelto'}</td>
+              <td style={{ padding: '0.5rem' }}>{new Date(loan.loan_date).toLocaleDateString('en-US')}</td>
+              <td style={{ padding: '0.5rem' }}>{loan.status === 'active' ? 'Active' : 'Returned'}</td>
               <td style={{ padding: '0.5rem' }}>
                 {loan.status === 'active' && (
-                  <button onClick={() => handleReturn(loan.id)}>Devolver</button>
+                  <button onClick={() => handleReturn(loan.id)}>Return</button>
                 )}
               </td>
             </tr>
