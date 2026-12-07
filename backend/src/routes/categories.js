@@ -15,7 +15,7 @@ categories.get('/', async (c) => {
 categories.get('/:id', async (c) => {
   try {
     const category = await getCategoryById(c.env.DB, c.req.param('id'))
-    if (!category) return c.json({ error: 'Categoría no encontrada' }, 404)
+    if (!category) return c.json({ error: 'Category not found' }, 404)
     return c.json(category)
   } catch (err) {
     return c.json({ error: err.message }, 500)

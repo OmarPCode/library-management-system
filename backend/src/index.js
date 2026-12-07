@@ -13,7 +13,7 @@ app.use('*', cors())
 app.get('/health', (c) => c.json({ status: 'ok', env: c.env.ENVIRONMENT }))
 
 app.get('/debug/error', () => {
-  throw new Error('Error de prueba - APM Sentry funcionando')
+  throw new Error('Test error - Sentry APM is working')
 })
 
 app.route('/api/books', books)
@@ -23,7 +23,7 @@ app.route('/api/users', users)
 
 app.onError((err, c) => {
   Sentry.captureException(err)
-  return c.json({ error: 'Error interno del servidor' }, 500)
+  return c.json({ error: 'Internal server error' }, 500)
 })
 
 export default Sentry.withSentry(

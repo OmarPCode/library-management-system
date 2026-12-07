@@ -24,7 +24,7 @@ books.get('/available', async (c) => {
 books.get('/:id', async (c) => {
   try {
     const book = await getBookById(c.env.DB, c.req.param('id'))
-    if (!book) return c.json({ error: 'Libro no encontrado' }, 404)
+    if (!book) return c.json({ error: 'Book not found' }, 404)
     return c.json(book)
   } catch (err) {
     return c.json({ error: err.message }, 500)

@@ -1,8 +1,8 @@
 import { getCategories, getCategoryById, createCategory, updateCategory, deleteCategory } from '../src/services/categories.js'
 
 const mockCategories = [
-  { id: 1, name: 'Literatura', description: 'Novelas y cuentos' },
-  { id: 2, name: 'Ciencia', description: 'Libros científicos' }
+  { id: 1, name: 'Literature', description: 'Novels and short stories' },
+  { id: 2, name: 'Science', description: 'Science books' }
 ]
 
 const makeMockDB = () => ({
@@ -15,27 +15,27 @@ const makeMockDB = () => ({
 })
 
 describe('Categories Service', () => {
-  test('getCategories devuelve lista de categorías', async () => {
+  test('getCategories returns the list of categories', async () => {
     const result = await getCategories(makeMockDB())
     expect(result).toHaveLength(2)
   })
 
-  test('getCategoryById devuelve una categoría', async () => {
+  test('getCategoryById returns a category', async () => {
     const result = await getCategoryById(makeMockDB(), 1)
-    expect(result.name).toBe('Literatura')
+    expect(result.name).toBe('Literature')
   })
 
-  test('createCategory retorna success', async () => {
-    const result = await createCategory(makeMockDB(), { name: 'Historia', description: 'Libros históricos' })
+  test('createCategory returns success', async () => {
+    const result = await createCategory(makeMockDB(), { name: 'History', description: 'History books' })
     expect(result.success).toBe(true)
   })
 
-  test('updateCategory retorna success', async () => {
-    const result = await updateCategory(makeMockDB(), 1, { name: 'Literatura Clásica', description: 'Actualizada' })
+  test('updateCategory returns success', async () => {
+    const result = await updateCategory(makeMockDB(), 1, { name: 'Classic Literature', description: 'Updated' })
     expect(result.success).toBe(true)
   })
 
-  test('deleteCategory retorna success', async () => {
+  test('deleteCategory returns success', async () => {
     const result = await deleteCategory(makeMockDB(), 1)
     expect(result.success).toBe(true)
   })
