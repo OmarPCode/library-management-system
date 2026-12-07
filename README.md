@@ -32,7 +32,7 @@ The repository is a monorepo with two applications:
 | `frontend/` | Single-page app built with React 18, Vite and React Router |
 | `.github/workflows/` | CI/CD pipelines for the backend and the frontend |
 
-The cloud resources (D1 databases and Pages projects for dev and prod) are defined with Terraform in the companion repository [`infra-terraform`](https://github.com/OmarPCode/infra-terraform).
+The cloud resources (D1 databases and Pages projects for dev and prod) are defined with Terraform in the companion repository [`library-management-infra`](https://github.com/OmarPCode/library-management-infra).
 
 ## Tech stack
 
