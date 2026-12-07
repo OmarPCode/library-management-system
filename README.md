@@ -177,7 +177,6 @@ Run the backend tests with `npm test` inside `backend/`.
 ## Known limitations
 
 - Users are stored with a role (`reader` by default), but login and role-based permissions are not implemented yet. New users get a placeholder password.
-- The user interface and API error messages are in Spanish.
 
 ## More documentation
 
